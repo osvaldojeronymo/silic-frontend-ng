@@ -1,0 +1,355 @@
+<!-- Header -->
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="assets/images/logo-caixa.svg" alt="Caixa" class="logo" />
+      </div>
+      <div class="nav-text">
+        <h1 class="system-title">SILIC 2.0</h1>
+        <p class="system-subtitle">Protótipo - Solicitações de Serviços</p>
+      </div>
+      <div class="nav-actions">
+        <button
+          class="btn-voltar-portal"
+          type="button"
+          (click)="voltarAoPortal()"
+          [style.display]="mostrarVoltar ? '' : 'none'">
+          <i class="fas fa-arrow-left"></i>
+          Voltar ao Portal
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="main-content">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Encontre a modalidade ideal para suas necessidades</h1>
+      <p class="hero-subtitle">Soluções completas para locação, cessão e comodato de imóveis de uso</p>
+
+      <!-- Search Form -->
+      <div class="search-form">
+        <div class="search-tabs" role="tablist" aria-label="Modalidades">
+          <button class="tab-button" [class.active]="abaAtiva === 'locacao'" (click)="setAba('locacao')" role="tab" aria-selected="{{abaAtiva==='locacao'}}">
+            <i class="fas fa-home"></i>
+            Locação
+          </button>
+          <button class="tab-button" [class.active]="abaAtiva === 'cessao'" (click)="setAba('cessao')" role="tab" aria-selected="{{abaAtiva==='cessao'}}">
+            <i class="fas fa-handshake"></i>
+            Cessão
+          </button>
+          <button class="tab-button" [class.active]="abaAtiva === 'comodato'" (click)="setAba('comodato')" role="tab" aria-selected="{{abaAtiva==='comodato'}}">
+            <i class="fas fa-exchange-alt"></i>
+            Comodato
+          </button>
+        </div>
+
+        <div class="search-container">
+          <div class="search-fields">
+            <form class="form-grid" (submit)="$event.preventDefault()">
+              <div class="group">
+                <label for="contratar">Solicitação</label>
+                <select id="contratar" class="search-input" [(ngModel)]="form.selecaoSolicitacao" name="contratar" autocomplete="off">
+                  <option value="">Selecione</option>
+                  <option value="contratar">Contratação</option>
+                  <option value="regularizar">Ato Formal</option>
+                </select>
+              </div>
+
+              <div class="group">
+                <label for="formalizar">Pessoa</label>
+                <select id="formalizar" class="search-input" [(ngModel)]="form.pessoa" name="formalizar" autocomplete="off">
+                  <option value="">Selecione</option>
+                  <option value="pessoa-fisica">Física</option>
+                  <option value="pessoa-juridica">Jurídica</option>
+                </select>
+              </div>
+
+              <div class="group" id="campo-tipo-contratacao">
+                <label for="tipo-contratacao">Finalidade</label>
+                <select id="tipo-contratacao" class="search-input" [(ngModel)]="form.finalidade" name="tipo-contratacao" autocomplete="off">
+                  <option value="">Selecione</option>
+                  <option value="nova-unidade">Nova unidade</option>
+                  <option value="mudanca-endereco">Mudança de endereço</option>
+                  <option value="regularizar">Regularização</option>
+                </select>
+              </div>
+
+              <!-- Switch de Licitação -->
+              <div class="group compact">
+                <label class="slider-label" for="switch-licitacao">Precedida de licitação?</label>
+                <button
+                  id="switch-licitacao"
+                  class="slider-switch"
+                  type="button"
+                  [attr.aria-pressed]="licitacaoAtiva"
+                  aria-label="Precedida de licitação?"
+                  (click)="toggleLicitacao()">
+                  <span class="slider-track"></span>
+                  <span class="slider-thumb"></span>
+                  <span class="slider-text">{{ licitacaoAtiva ? 'Sim' : 'Não' }}</span>
+                </button>
+                <input type="hidden" id="licitacao" name="licitacao" [value]="licitacaoAtiva ? 'sim' : 'nao'" />
+              </div>
+
+              <div class="actions-inline">
+                <button class="btn btn-primary" type="button" (click)="acaoIniciarWizard()">
+                  <i class="fas fa-play btn-ico"></i>
+                  <span>Iniciar</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div> <!-- /search-form -->
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <h2 class="section-title">Nossas Modalidades</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <h3>Locação</h3>
+          <p>Escolha as melhores condições para suas necessidades.</p>
+          <button class="btn-service" type="button">Saiba Mais</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>Cessão</h3>
+          <p>Processo simplificado e seguro para suas necessidades.</p>
+          <button class="btn-service" type="button">Saiba Mais</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h3>Comodato</h3>
+          <p>Soluções em comodato com toda a segurança e confiabilidade.</p>
+          <button class="btn-service" type="button">Saiba Mais</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Results Section -->
+  <section class="results-section" *ngIf="mostrarResultados">
+    <div class="container">
+      <div class="search-results-header">
+        <h2><i class="fas fa-search"></i> Buscar e Filtrar Imóveis</h2>
+        <button class="btn-clear-filters" type="button" (click)="limparFiltros()">
+          <i class="fas fa-times"></i>
+          Limpar Filtros
+        </button>
+      </div>
+
+      <div class="search-filters">
+        <div class="filter-row">
+          <div class="filter-group">
+            <input
+              type="text"
+              id="search-imovel"
+              placeholder="Digite código, denominação ou local do imóvel..."
+              class="search-input-filter"
+              [(ngModel)]="searchText"
+              name="search-imovel"
+              autocomplete="on" />
+          </div>
+
+          <div class="filter-group">
+            <select id="status-filter" class="search-input-filter" [(ngModel)]="statusFiltro" name="status-filter">
+              <option value="">Todos os status</option>
+              <option value="disponivel">Disponível</option>
+              <option value="ocupado">Ocupado</option>
+              <option value="manutencao">Em Manutenção</option>
+              <option value="reservado">Reservado</option>
+            </select>
+          </div>
+
+          <button class="btn-search-table" type="button" (click)="buscarImoveis()">
+            <i class="fas fa-search"></i>
+            Buscar
+          </button>
+        </div>
+      </div>
+
+      <div class="results-info">
+        <div class="loading-indicator" *ngIf="carregando">
+          <i class="fas fa-spinner fa-spin"></i>
+          Carregando dados...
+        </div>
+
+        <div class="results-meta" *ngIf="!carregando && resultados.length">
+          <span>Itens por página:
+            <select id="items-per-page" [(ngModel)]="itemsPerPage" name="items-per-page" (change)="changeItemsPerPage()">
+              <option [ngValue]="10">10</option>
+              <option [ngValue]="25">25</option>
+              <option [ngValue]="50">50</option>
+            </select>
+          </span>
+          <span id="pagination-info">Página {{currentPage}} de {{totalPages}}</span>
+        </div>
+      </div>
+
+      <div class="table-container" *ngIf="!carregando && pagina.length">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Denominação</th>
+              <th>Local</th>
+              <th>Status</th>
+              <th>Locadores</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of pagina">
+              <td>{{ item.codigo }}</td>
+              <td>{{ item.denominacao }}</td>
+              <td>{{ item.local }}</td>
+              <td>{{ item.status | titlecase }}</td>
+              <td>{{ item.locadores.join(', ') }}</td>
+              <td>
+                <button class="btn-link" type="button" (click)="abrirDocumentacao()">Abrir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="no-results" *ngIf="!carregando && mostrarResultados && !pagina.length">
+        <div class="no-results-content">
+          <i class="fas fa-search"></i>
+          <h3>Nenhum resultado encontrado</h3>
+          <p>Tente ajustar os filtros de pesquisa ou verifique os termos utilizados.</p>
+        </div>
+      </div>
+
+      <div class="pagination" *ngIf="!carregando && resultados.length">
+        <button class="btn-pagination" id="btn-prev" type="button" (click)="previousPage()" [disabled]="currentPage === 1">
+          <i class="fas fa-chevron-left"></i>
+          Anterior
+        </button>
+        <div class="pagination-tags">
+          <span class="tag">Primeira</span>
+          <span class="tag">Anterior</span>
+          <span class="tag">Próxima</span>
+          <span class="tag">Última</span>
+        </div>
+        <button class="btn-pagination" id="btn-next" type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">
+          Próxima
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section (exemplo simples) -->
+  <section id="form-section" *ngIf="false">
+    <div class="container">
+      <div class="form-container">
+        <h2>Solicitar Modalidade</h2>
+        <form id="service-form" class="service-form" (submit)="$event.preventDefault()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" required />
+            </div>
+            <div class="form-group">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" name="cpf" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="servico-detalhes">Detalhes da Modalidade</label>
+            <textarea id="servico-detalhes" name="servico-detalhes" rows="4" placeholder="Descreva detalhadamente a modalidade que você precisa..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="cancelarSolicitacao()">Cancelar</button>
+            <button type="submit" class="btn-primary">Enviar Solicitação</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>SILIC 2.0</h3>
+        <p>Soluções para todos os momentos.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Modalidades</h4>
+        <ul>
+          <li><a href="#">Locação</a></li>
+          <li><a href="#">Cessão</a></li>
+          <li><a href="#">Comodato</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:silic@caixa.gov.br">silic@caixa.gov.br</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Wizard Modal -->
+<div
+  class="modal-overlay"
+  *ngIf="wizardAberto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="wizardTitle">
+  <div class="modal-content">
+    <button class="modal-close" type="button" aria-label="Fechar" (click)="fecharWizard()">×</button>
+    <h2 id="wizardTitle" class="modal-title">Assistente de Solicitação</h2>
+    <div class="modal-body">
+      <!-- Aqui você pode injetar o conteúdo do wizard-preview futuramente -->
+      <p>Conteúdo do Wizard (preview).</p>
+    </div>
+  </div>
+</div>
+
+<!-- Documentation Modal -->
+<div
+  class="modal-overlay"
+  *ngIf="documentationAberta"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="docTitle">
+  <div class="modal-content modal-content--md">
+    <button class="modal-close" type="button" aria-label="Fechar" (click)="fecharDocumentacao()">×</button>
+    <h2 id="docTitle" class="modal-title">Documentação</h2>
+    <div class="modal-body">
+      <!-- Aqui você pode carregar dinamicamente o checklist/documentação -->
+      <p>Checklist e documentos exigidos (conteúdo placeholder).</p>
+    </div>
+  </div>
+</div>
